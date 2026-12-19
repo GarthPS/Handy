@@ -237,6 +237,10 @@ pub fn get_icon_path(theme: AppTheme, state: TrayIconState, badge: bool) -> &'st
     }
 }
 
+pub fn load_initial_tray_icon(app: &AppHandle, icon_path: &str) -> tauri::Result<Image<'static>> {
+    load_tray_icon(crate::utils::resolve_resource_path(app, icon_path))
+}
+
 /// Sets the recording state shown by the tray (icon + Cancel/model menu).
 pub fn set_tray_state(app: &AppHandle, state: TrayIconState) {
     sync_tray_with(app, |inner| inner.icon_state = state);
@@ -304,10 +308,7 @@ fn sync_tray_with(app: &AppHandle, update: impl FnOnce(&mut TrayInner)) {
     // Decode the icon off the main thread, once per path, outside the lock.
     let needs_icon = !state.lock().icons.contains_key(desired.icon_path);
     let loaded_icon = if needs_icon {
-        match load_tray_icon(
-            app.path()
-                .resolve(desired.icon_path, tauri::path::BaseDirectory::Resource),
-        ) {
+        match load_tray_icon(crate::utils::resolve_resource_path(app, desired.icon_path)) {
             Ok(image) => Some(image),
             Err(err) => {
                 error!("Failed to load tray icon '{}': {err}", desired.icon_path);

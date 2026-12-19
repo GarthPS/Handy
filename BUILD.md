@@ -85,13 +85,22 @@ cd Handy
 bun install
 ```
 
-### 3. Start Dev Server
+### 3. Download the VAD Model
+
+The Silero VAD model is required for recording with the default VAD backend:
+
+```bash
+mkdir -p src-tauri/resources/models
+curl -L -o src-tauri/resources/models/silero-vad-v6.2-F32.gguf https://huggingface.co/handy-computer/silero-vad-v6.2-gguf/resolve/main/silero-vad-v6.2-F32.gguf
+```
+
+### 4. Start Dev Server
 
 ```bash
 bun tauri dev
 ```
 
-### 4. Build for Production
+### 5. Build for Production
 
 ```bash
 bun run tauri build

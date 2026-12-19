@@ -3,6 +3,9 @@ use crate::managers::transcription::TranscriptionManager;
 use crate::shortcut;
 use crate::TranscriptionCoordinator;
 use log::info;
+#[cfg(debug_assertions)]
+use std::path::Component;
+use std::path::PathBuf;
 use std::sync::Arc;
 use tauri::{AppHandle, Manager};
 
@@ -20,6 +23,46 @@ pub fn redact_text(text: &str) -> &str {
     } else {
         "[REDACTED]"
     }
+}
+
+/// Resolves a bundled resource, falling back to the source resource directory
+/// for development builds where Tauri has not staged resources beside the
+/// executable.
+pub fn resolve_resource_path(app: &AppHandle, relative_path: &str) -> tauri::Result<PathBuf> {
+    let resolved = app
+        .path()
+        .resolve(relative_path, tauri::path::BaseDirectory::Resource);
+
+    if let Ok(path) = &resolved {
+        if path.is_file() {
+            return Ok(path.clone());
+        }
+    }
+
+    #[cfg(debug_assertions)]
+    if let Some(path) = development_resource_path(relative_path) {
+        return Ok(path);
+    }
+
+    resolved
+}
+
+#[cfg(debug_assertions)]
+fn development_resource_path(relative_path: &str) -> Option<PathBuf> {
+    let path = relative_path.strip_prefix("resources/")?;
+    let path = std::path::Path::new(path);
+    if path.as_os_str().is_empty()
+        || path
+            .components()
+            .any(|component| !matches!(component, Component::Normal(_)))
+    {
+        return None;
+    }
+
+    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("resources")
+        .join(path);
+    path.is_file().then_some(path)
 }
 
 /// Main window's opening and minimum page size, in logical pixels.
@@ -357,6 +400,16 @@ pub fn apply_handy_gdk_backend() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(debug_assertions)]
+    #[test]
+    fn development_resource_path_resolves_bundled_files_and_rejects_other_paths() {
+        let path = development_resource_path("resources/models/silero-vad-v6.2-F32.gguf")
+            .expect("development VAD model should exist");
+        assert!(path.is_file());
+        assert!(development_resource_path("../Cargo.toml").is_none());
+        assert!(development_resource_path("resources/../Cargo.toml").is_none());
+    }
 
     #[test]
     fn only_a_higher_integrity_level_blocks_input() {
