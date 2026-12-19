@@ -616,7 +616,7 @@
       },
       "textReplacementRules": {
         "title": "Metin Değiştirme Kuralları",
-        "description": "Düzenli ifade değişikliklerini yazıya dökümlere sırayla uygular. Rust regex söz dizimini kullanır; yakalama grupları için $1 kullanın.",
+        "description": "Düzenli ifade değişikliklerini yazıya dökümlere sırayla uygular. Rust regex söz dizimini kullanır; yakalama grupları için $1, satır sonu için \\n kullanın.",
         "pattern": "Düzenli ifade",
         "replacement": "Şununla değiştir",
         "add": "Kural ekle",

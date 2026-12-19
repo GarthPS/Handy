@@ -616,7 +616,7 @@
       },
       "textReplacementRules": {
         "title": "텍스트 바꾸기 규칙",
-        "description": "정규식 바꾸기를 순서대로 적용합니다. Rust 정규식 문법을 사용하며 캡처 그룹은 $1로 참조합니다.",
+        "description": "정규식 바꾸기를 순서대로 적용합니다. Rust 정규식 문법을 사용하며 캡처 그룹은 $1, 줄바꿈은 \\n으로 입력합니다.",
         "pattern": "정규식",
         "replacement": "바꿀 텍스트",
         "add": "규칙 추가",

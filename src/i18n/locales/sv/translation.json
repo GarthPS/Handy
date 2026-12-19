@@ -616,7 +616,7 @@
       },
       "textReplacementRules": {
         "title": "Regler för textersättning",
-        "description": "Tillämpa ersättningar med reguljära uttryck på transkriptioner i ordning. Rust-regexsyntax; använd $1 för fångstgrupper.",
+        "description": "Tillämpa ersättningar med reguljära uttryck på transkriptioner i ordning. Rust-regexsyntax; använd $1 för fångstgrupper och \\n för en radbrytning.",
         "pattern": "Reguljärt uttryck",
         "replacement": "Ersätt med",
         "add": "Lägg till regel",

@@ -616,7 +616,7 @@
       },
       "textReplacementRules": {
         "title": "Aturan Penggantian Teks",
-        "description": "Terapkan penggantian ekspresi reguler pada transkripsi secara berurutan. Menggunakan sintaks regex Rust; gunakan $1 untuk grup tangkapan.",
+        "description": "Terapkan penggantian ekspresi reguler pada transkripsi secara berurutan. Menggunakan sintaks regex Rust; gunakan $1 untuk grup tangkapan dan \\n untuk baris baru.",
         "pattern": "Ekspresi reguler",
         "replacement": "Ganti dengan",
         "add": "Tambah aturan",

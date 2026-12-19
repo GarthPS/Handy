@@ -616,7 +616,7 @@
       },
       "textReplacementRules": {
         "title": "文字取代規則",
-        "description": "依序對轉錄文字套用正規表示式取代。使用 Rust 正規表示式語法；擷取群組可用 $1 參照。",
+        "description": "依序對轉錄文字套用正規表示式取代。使用 Rust 正規表示式語法；擷取群組可用 $1 參照，換行請使用 \\n。",
         "pattern": "正規表示式",
         "replacement": "取代為",
         "add": "新增規則",

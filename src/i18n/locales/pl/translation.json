@@ -616,7 +616,7 @@
       },
       "textReplacementRules": {
         "title": "Reguły zamiany tekstu",
-        "description": "Stosuj zamiany wyrażeniami regularnymi do transkrypcji po kolei. Składnia regex Rust; użyj $1 dla grup przechwytujących.",
+        "description": "Stosuj zamiany wyrażeniami regularnymi do transkrypcji po kolei. Składnia regex Rust; użyj $1 dla grup przechwytujących i \\n dla nowej linii.",
         "pattern": "Wyrażenie regularne",
         "replacement": "Zamień na",
         "add": "Dodaj regułę",

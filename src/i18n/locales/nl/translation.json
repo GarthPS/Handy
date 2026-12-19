@@ -616,7 +616,7 @@
       },
       "textReplacementRules": {
         "title": "Tekstvervangingsregels",
-        "description": "Pas vervangingen met reguliere expressies in volgorde toe op transcripties. Rust-regexsyntaxis; gebruik $1 voor capturegroepen.",
+        "description": "Pas vervangingen met reguliere expressies in volgorde toe op transcripties. Rust-regexsyntaxis; gebruik $1 voor capturegroepen en \\n voor een regeleinde.",
         "pattern": "Reguliere expressie",
         "replacement": "Vervangen door",
         "add": "Regel toevoegen",

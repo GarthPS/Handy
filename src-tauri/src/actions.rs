@@ -472,9 +472,10 @@ fn apply_text_replacement_rules(
 ) -> String {
     rules.iter().fold(text.to_string(), |text, rule| {
         match Regex::new(&rule.pattern) {
-            Ok(regex) => regex
-                .replace_all(&text, rule.replacement.as_str())
-                .into_owned(),
+            Ok(regex) => {
+                let replacement = rule.replacement.replace("\\n", "\n");
+                regex.replace_all(&text, replacement.as_str()).into_owned()
+            }
             Err(error) => {
                 warn!(
                     "Skipping invalid transcription replacement rule '{}': {}",
@@ -1180,6 +1181,19 @@ mod tests {
         assert_eq!(
             apply_text_replacement_rules("hello world", &rules),
             "hi <world>"
+        );
+    }
+
+    #[test]
+    fn transcription_replacement_converts_backslash_n_to_a_newline() {
+        let rules = [TextReplacementRule {
+            pattern: "retour à la ligne".to_string(),
+            replacement: r"\n".to_string(),
+        }];
+
+        assert_eq!(
+            apply_text_replacement_rules("avant retour à la ligne après", &rules),
+            "avant \n après"
         );
     }
 

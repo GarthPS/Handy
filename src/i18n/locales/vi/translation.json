@@ -616,7 +616,7 @@
       },
       "textReplacementRules": {
         "title": "Quy tắc thay thế văn bản",
-        "description": "Áp dụng lần lượt các thay thế bằng biểu thức chính quy cho bản chép lời. Dùng cú pháp regex của Rust; dùng $1 cho nhóm khớp.",
+        "description": "Áp dụng lần lượt các thay thế bằng biểu thức chính quy cho bản chép lời. Dùng cú pháp regex của Rust; dùng $1 cho nhóm khớp và \\n để xuống dòng.",
         "pattern": "Biểu thức chính quy",
         "replacement": "Thay bằng",
         "add": "Thêm quy tắc",

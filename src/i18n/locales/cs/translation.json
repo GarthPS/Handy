@@ -616,7 +616,7 @@
       },
       "textReplacementRules": {
         "title": "Pravidla nahrazování textu",
-        "description": "Použijte náhrady pomocí regulárních výrazů na přepisy v daném pořadí. Syntaxe Rust regex; pro skupiny použijte $1.",
+        "description": "Použijte náhrady pomocí regulárních výrazů na přepisy v daném pořadí. Syntaxe Rust regex; pro skupiny použijte $1 a pro nový řádek \\n.",
         "pattern": "Regulární výraz",
         "replacement": "Nahradit za",
         "add": "Přidat pravidlo",

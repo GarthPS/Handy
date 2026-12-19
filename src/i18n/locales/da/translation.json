@@ -616,7 +616,7 @@
       },
       "textReplacementRules": {
         "title": "Regler for teksterstatning",
-        "description": "Anvend erstatninger med regulære udtryk på transskriptioner i rækkefølge. Bruger Rust-regexsyntaks; brug $1 til fangstgrupper.",
+        "description": "Anvend erstatninger med regulære udtryk på transskriptioner i rækkefølge. Bruger Rust-regexsyntaks; brug $1 til fangstgrupper og \\n til linjeskift.",
         "pattern": "Regulært udtryk",
         "replacement": "Erstat med",
         "add": "Tilføj regel",

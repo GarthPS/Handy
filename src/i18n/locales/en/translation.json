@@ -616,7 +616,7 @@
       },
       "textReplacementRules": {
         "title": "Text Replacement Rules",
-        "description": "Apply regular-expression replacements to transcriptions in order. Uses Rust regex syntax; use $1 for capture groups.",
+        "description": "Apply regular-expression replacements to transcriptions in order. Uses Rust regex syntax; use $1 for capture groups and \\n for a line break.",
         "pattern": "Regular expression",
         "replacement": "Replace with",
         "add": "Add rule",

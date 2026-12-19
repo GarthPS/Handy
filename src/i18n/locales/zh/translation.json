@@ -616,7 +616,7 @@
       },
       "textReplacementRules": {
         "title": "文本替换规则",
-        "description": "按顺序对转写文本应用正则替换。使用 Rust 正则语法；捕获组可用 $1 引用。",
+        "description": "按顺序对转写文本应用正则替换。使用 Rust 正则语法；捕获组可用 $1 引用，换行请使用 \\n。",
         "pattern": "正则表达式",
         "replacement": "替换为",
         "add": "添加规则",

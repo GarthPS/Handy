@@ -616,7 +616,7 @@
       },
       "textReplacementRules": {
         "title": "Reglas de reemplazo de texto",
-        "description": "Aplica reemplazos con expresiones regulares a las transcripciones en orden. Sintaxis regex de Rust; usa $1 para los grupos capturados.",
+        "description": "Aplica reemplazos con expresiones regulares a las transcripciones en orden. Sintaxis regex de Rust; usa $1 para los grupos capturados y \\n para un salto de línea.",
         "pattern": "Expresión regular",
         "replacement": "Reemplazar por",
         "add": "Añadir regla",

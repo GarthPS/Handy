@@ -616,7 +616,7 @@
       },
       "textReplacementRules": {
         "title": "Regles de substitució de text",
-        "description": "Aplica substitucions amb expressions regulars a les transcripcions en ordre. Sintaxi de regex de Rust; fes servir $1 per als grups capturats.",
+        "description": "Aplica substitucions amb expressions regulars a les transcripcions en ordre. Sintaxi de regex de Rust; fes servir $1 per als grups capturats i \\n per a un salt de línia.",
         "pattern": "Expressió regular",
         "replacement": "Substitueix per",
         "add": "Afegeix una regla",

@@ -616,7 +616,7 @@
       },
       "textReplacementRules": {
         "title": "Szövegcsereszabályok",
-        "description": "A reguláris kifejezésekkel végzett cseréket sorrendben alkalmazza az átiratokra. Rust-regex szintaxis; a $1 a rögzített csoportokra hivatkozik.",
+        "description": "A reguláris kifejezésekkel végzett cseréket sorrendben alkalmazza az átiratokra. Rust-regex szintaxis; a $1 a rögzített csoportokra, a \\n pedig az új sorra hivatkozik.",
         "pattern": "Reguláris kifejezés",
         "replacement": "Csere erre",
         "add": "Szabály hozzáadása",

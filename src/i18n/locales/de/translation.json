@@ -616,7 +616,7 @@
       },
       "textReplacementRules": {
         "title": "Textersetzungsregeln",
-        "description": "Wendet Ersetzungen mit regulären Ausdrücken der Reihe nach auf Transkripte an. Rust-Regex-Syntax; $1 steht für Erfassungsgruppen.",
+        "description": "Wendet Ersetzungen mit regulären Ausdrücken der Reihe nach auf Transkripte an. Rust-Regex-Syntax; $1 steht für Erfassungsgruppen und \\n für einen Zeilenumbruch.",
         "pattern": "Regulärer Ausdruck",
         "replacement": "Ersetzen durch",
         "add": "Regel hinzufügen",
