@@ -614,6 +614,14 @@
           "earshot": "Earshot"
         }
       },
+      "textReplacementRules": {
+        "title": "Szövegcsereszabályok",
+        "description": "A reguláris kifejezésekkel végzett cseréket sorrendben alkalmazza az átiratokra. Rust-regex szintaxis; a $1 a rögzített csoportokra hivatkozik.",
+        "pattern": "Reguláris kifejezés",
+        "replacement": "Csere erre",
+        "add": "Szabály hozzáadása",
+        "remove": "{{pattern}} szabály eltávolítása"
+      },
       "fillerWordRemoval": {
         "title": "Töltelékszavak eltávolítása",
         "description": "Eltávolítja az átiratokból a gyakori töltelékszavakat. Kapcsold ki, ha meg akarod tartani őket."

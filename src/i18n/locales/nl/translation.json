@@ -614,6 +614,14 @@
           "earshot": "Earshot"
         }
       },
+      "textReplacementRules": {
+        "title": "Tekstvervangingsregels",
+        "description": "Pas vervangingen met reguliere expressies in volgorde toe op transcripties. Rust-regexsyntaxis; gebruik $1 voor capturegroepen.",
+        "pattern": "Reguliere expressie",
+        "replacement": "Vervangen door",
+        "add": "Regel toevoegen",
+        "remove": "Regel {{pattern}} verwijderen"
+      },
       "fillerWordRemoval": {
         "title": "Opvulwoorden verwijderen",
         "description": "Verwijdert veelvoorkomende aarzelwoorden uit transcripties. Schakel dit uit om ze te behouden."

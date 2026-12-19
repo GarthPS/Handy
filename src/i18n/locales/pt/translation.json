@@ -614,6 +614,14 @@
           "earshot": "Earshot"
         }
       },
+      "textReplacementRules": {
+        "title": "Regras de substituição de texto",
+        "description": "Aplica substituições com expressões regulares às transcrições em ordem. Sintaxe regex do Rust; use $1 para grupos capturados.",
+        "pattern": "Expressão regular",
+        "replacement": "Substituir por",
+        "add": "Adicionar regra",
+        "remove": "Remover regra {{pattern}}"
+      },
       "fillerWordRemoval": {
         "title": "Remover palavras de preenchimento",
         "description": "Remove hesitações comuns das transcrições. Desative para mantê-las."

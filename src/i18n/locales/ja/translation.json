@@ -614,6 +614,14 @@
           "earshot": "Earshot"
         }
       },
+      "textReplacementRules": {
+        "title": "テキスト置換ルール",
+        "description": "正規表現による置換を順番に適用します。Rust の正規表現構文を使用し、キャプチャグループには $1 を使います。",
+        "pattern": "正規表現",
+        "replacement": "置換後の文字列",
+        "add": "ルールを追加",
+        "remove": "ルール {{pattern}} を削除"
+      },
       "fillerWordRemoval": {
         "title": "フィラー語を削除",
         "description": "文字起こしから一般的なフィラー語を削除します。残すにはオフにしてください。"

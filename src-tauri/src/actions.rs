@@ -18,6 +18,7 @@ use crate::utils::{
 use crate::TranscriptionCoordinator;
 use log::{debug, error, warn};
 use once_cell::sync::Lazy;
+use regex::Regex;
 use serde::{Deserialize, Serialize};
 use specta::Type;
 use std::collections::HashMap;
@@ -455,6 +456,36 @@ pub(crate) struct ProcessedTranscription {
     pub post_process_failed: bool,
 }
 
+impl ProcessedTranscription {
+    pub(crate) fn history_transcription<'a>(&'a self, original: &'a str) -> &'a str {
+        if self.post_processed_text.is_some() {
+            original
+        } else {
+            &self.final_text
+        }
+    }
+}
+
+fn apply_text_replacement_rules(
+    text: &str,
+    rules: &[crate::settings::TextReplacementRule],
+) -> String {
+    rules.iter().fold(text.to_string(), |text, rule| {
+        match Regex::new(&rule.pattern) {
+            Ok(regex) => regex
+                .replace_all(&text, rule.replacement.as_str())
+                .into_owned(),
+            Err(error) => {
+                warn!(
+                    "Skipping invalid transcription replacement rule '{}': {}",
+                    rule.pattern, error
+                );
+                text
+            }
+        }
+    })
+}
+
 pub(crate) async fn process_transcription_output(
     app: &AppHandle,
     transcription: &str,
@@ -503,6 +534,11 @@ pub(crate) async fn process_transcription_output(
                 }
             }
         }
+    }
+
+    final_text = apply_text_replacement_rules(&final_text, &settings.text_replacement_rules);
+    if post_processed_text.is_some() {
+        post_processed_text = Some(final_text.clone());
     }
 
     ProcessedTranscription {
@@ -859,9 +895,11 @@ impl ShortcutAction for TranscribeAction {
 
                             // Save to history if WAV was saved
                             if wav_saved {
+                                let history_transcription =
+                                    processed.history_transcription(&transcription).to_string();
                                 if let Err(err) = hm.save_entry(
                                     file_name,
-                                    transcription,
+                                    history_transcription,
                                     post_process,
                                     processed.post_processed_text.clone(),
                                     processed.post_process_prompt.clone(),
@@ -1113,11 +1151,11 @@ pub static ACTION_MAP: Lazy<HashMap<String, Arc<dyn ShortcutAction>>> = Lazy::ne
 #[cfg(test)]
 mod tests {
     use super::{
-        complete_unless_cancelled, is_blank_transcription, non_blank_post_processed_text,
-        post_process_transcription, should_use_streaming_overlay, strip_invisible_chars,
-        strip_think_block, PostProcessOutcome,
+        apply_text_replacement_rules, complete_unless_cancelled, is_blank_transcription,
+        non_blank_post_processed_text, post_process_transcription, should_use_streaming_overlay,
+        strip_invisible_chars, strip_think_block, PostProcessOutcome,
     };
-    use crate::settings::{get_default_settings, AppSettings, OverlayStyle};
+    use crate::settings::{get_default_settings, AppSettings, OverlayStyle, TextReplacementRule};
     use std::future;
     use std::io::{Read, Write};
     use std::net::TcpListener;
@@ -1125,6 +1163,57 @@ mod tests {
     use std::sync::Arc;
     use std::thread;
     use std::time::Duration;
+
+    #[test]
+    fn transcription_replacement_rules_run_in_order_and_support_captures() {
+        let rules = [
+            TextReplacementRule {
+                pattern: r"\b(\w+)\b".to_string(),
+                replacement: "<$1>".to_string(),
+            },
+            TextReplacementRule {
+                pattern: "<hello>".to_string(),
+                replacement: "hi".to_string(),
+            },
+        ];
+
+        assert_eq!(
+            apply_text_replacement_rules("hello world", &rules),
+            "hi <world>"
+        );
+    }
+
+    #[test]
+    fn invalid_transcription_replacement_rule_does_not_discard_text() {
+        let rules = [TextReplacementRule {
+            pattern: "(".to_string(),
+            replacement: String::new(),
+        }];
+
+        assert_eq!(
+            apply_text_replacement_rules("keep this", &rules),
+            "keep this"
+        );
+    }
+
+    #[test]
+    fn history_uses_replaced_text_unless_ai_post_processing_produced_a_result() {
+        let replaced = super::ProcessedTranscription {
+            final_text: "cleaned".to_string(),
+            post_processed_text: None,
+            post_process_prompt: None,
+            post_process_failed: false,
+        };
+        assert_eq!(replaced.history_transcription("original"), "cleaned");
+
+        let post_processed = super::ProcessedTranscription {
+            final_text: "polished".to_string(),
+            post_processed_text: Some("polished".to_string()),
+            post_process_prompt: None,
+            post_process_failed: false,
+        };
+        assert_eq!(post_processed.history_transcription("original"), "original");
+    }
 
     /// Settings that run unstructured post-processing against `base_url`.
     fn post_process_settings(base_url: &str) -> AppSettings {

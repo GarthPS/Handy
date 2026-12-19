@@ -614,6 +614,14 @@
           "earshot": "Earshot"
         }
       },
+      "textReplacementRules": {
+        "title": "Pravidla nahrazování textu",
+        "description": "Použijte náhrady pomocí regulárních výrazů na přepisy v daném pořadí. Syntaxe Rust regex; pro skupiny použijte $1.",
+        "pattern": "Regulární výraz",
+        "replacement": "Nahradit za",
+        "add": "Přidat pravidlo",
+        "remove": "Odebrat pravidlo {{pattern}}"
+      },
       "fillerWordRemoval": {
         "title": "Odstranit výplňová slova",
         "description": "Odstraňuje běžná slova vyjadřující váhání z přepisů. Vypnutím je zachováte."

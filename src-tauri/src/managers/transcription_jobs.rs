@@ -336,9 +336,10 @@ impl TranscriptionJobManager {
             return Ok(JobEnd::Cancelled);
         }
         let post_process_failed = processed.post_process_failed;
+        let history_transcription = processed.history_transcription(&text).to_string();
         hm.update_transcription(
             entry.id,
-            text,
+            history_transcription,
             processed.post_processed_text,
             processed.post_process_prompt,
             language,

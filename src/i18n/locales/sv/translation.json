@@ -614,6 +614,14 @@
           "earshot": "Earshot"
         }
       },
+      "textReplacementRules": {
+        "title": "Regler för textersättning",
+        "description": "Tillämpa ersättningar med reguljära uttryck på transkriptioner i ordning. Rust-regexsyntax; använd $1 för fångstgrupper.",
+        "pattern": "Reguljärt uttryck",
+        "replacement": "Ersätt med",
+        "add": "Lägg till regel",
+        "remove": "Ta bort regeln {{pattern}}"
+      },
       "fillerWordRemoval": {
         "title": "Ta bort utfyllnadsord",
         "description": "Tar bort vanliga tvekljud från transkriberingar. Stäng av för att behålla dem."

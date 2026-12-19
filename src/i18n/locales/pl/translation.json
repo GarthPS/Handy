@@ -614,6 +614,14 @@
           "earshot": "Earshot"
         }
       },
+      "textReplacementRules": {
+        "title": "Reguły zamiany tekstu",
+        "description": "Stosuj zamiany wyrażeniami regularnymi do transkrypcji po kolei. Składnia regex Rust; użyj $1 dla grup przechwytujących.",
+        "pattern": "Wyrażenie regularne",
+        "replacement": "Zamień na",
+        "add": "Dodaj regułę",
+        "remove": "Usuń regułę {{pattern}}"
+      },
       "fillerWordRemoval": {
         "title": "Usuń wyrazy wypełniające",
         "description": "Usuwa typowe słowa wyrażające wahanie z transkrypcji. Wyłącz, aby je zachować."

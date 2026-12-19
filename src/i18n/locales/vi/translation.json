@@ -614,6 +614,14 @@
           "earshot": "Earshot"
         }
       },
+      "textReplacementRules": {
+        "title": "Quy tắc thay thế văn bản",
+        "description": "Áp dụng lần lượt các thay thế bằng biểu thức chính quy cho bản chép lời. Dùng cú pháp regex của Rust; dùng $1 cho nhóm khớp.",
+        "pattern": "Biểu thức chính quy",
+        "replacement": "Thay bằng",
+        "add": "Thêm quy tắc",
+        "remove": "Xóa quy tắc {{pattern}}"
+      },
       "fillerWordRemoval": {
         "title": "Loại bỏ từ đệm",
         "description": "Loại bỏ các từ ngập ngừng phổ biến khỏi bản chép lời. Tắt để giữ lại các từ này."

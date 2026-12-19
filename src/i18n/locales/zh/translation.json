@@ -614,6 +614,14 @@
           "earshot": "Earshot"
         }
       },
+      "textReplacementRules": {
+        "title": "文本替换规则",
+        "description": "按顺序对转写文本应用正则替换。使用 Rust 正则语法；捕获组可用 $1 引用。",
+        "pattern": "正则表达式",
+        "replacement": "替换为",
+        "add": "添加规则",
+        "remove": "删除规则 {{pattern}}"
+      },
       "fillerWordRemoval": {
         "title": "移除语气词",
         "description": "从转录中移除常见的语气词。关闭此选项即可保留这些词。"

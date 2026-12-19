@@ -614,6 +614,14 @@
           "earshot": "Earshot"
         }
       },
+      "textReplacementRules": {
+        "title": "文字取代規則",
+        "description": "依序對轉錄文字套用正規表示式取代。使用 Rust 正規表示式語法；擷取群組可用 $1 參照。",
+        "pattern": "正規表示式",
+        "replacement": "取代為",
+        "add": "新增規則",
+        "remove": "移除規則 {{pattern}}"
+      },
       "fillerWordRemoval": {
         "title": "移除語助詞",
         "description": "從轉錄中移除常見的語助詞。關閉此選項即可保留這些詞。"

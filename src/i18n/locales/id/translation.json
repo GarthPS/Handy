@@ -614,6 +614,14 @@
           "earshot": "Earshot"
         }
       },
+      "textReplacementRules": {
+        "title": "Aturan Penggantian Teks",
+        "description": "Terapkan penggantian ekspresi reguler pada transkripsi secara berurutan. Menggunakan sintaks regex Rust; gunakan $1 untuk grup tangkapan.",
+        "pattern": "Ekspresi reguler",
+        "replacement": "Ganti dengan",
+        "add": "Tambah aturan",
+        "remove": "Hapus aturan {{pattern}}"
+      },
       "fillerWordRemoval": {
         "title": "Hapus Kata Pengisi",
         "description": "Menghapus kata pengisi umum dari transkripsi. Nonaktifkan untuk mempertahankannya."

@@ -614,6 +614,14 @@
           "earshot": "Earshot"
         }
       },
+      "textReplacementRules": {
+        "title": "Textersetzungsregeln",
+        "description": "Wendet Ersetzungen mit regulären Ausdrücken der Reihe nach auf Transkripte an. Rust-Regex-Syntax; $1 steht für Erfassungsgruppen.",
+        "pattern": "Regulärer Ausdruck",
+        "replacement": "Ersetzen durch",
+        "add": "Regel hinzufügen",
+        "remove": "Regel {{pattern}} entfernen"
+      },
       "fillerWordRemoval": {
         "title": "Füllwörter entfernen",
         "description": "Entfernt häufige Verzögerungslaute aus Transkriptionen. Deaktivieren Sie diese Option, um sie beizubehalten."

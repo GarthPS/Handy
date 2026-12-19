@@ -614,6 +614,14 @@
           "earshot": "Earshot"
         }
       },
+      "textReplacementRules": {
+        "title": "Regles de substitució de text",
+        "description": "Aplica substitucions amb expressions regulars a les transcripcions en ordre. Sintaxi de regex de Rust; fes servir $1 per als grups capturats.",
+        "pattern": "Expressió regular",
+        "replacement": "Substitueix per",
+        "add": "Afegeix una regla",
+        "remove": "Suprimeix la regla {{pattern}}"
+      },
       "fillerWordRemoval": {
         "title": "Elimina les falques",
         "description": "Elimina les expressions de vacil·lació habituals de les transcripcions. Desactiveu aquesta opció per conservar-les."

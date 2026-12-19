@@ -614,6 +614,14 @@
           "earshot": "Earshot"
         }
       },
+      "textReplacementRules": {
+        "title": "Reglas de reemplazo de texto",
+        "description": "Aplica reemplazos con expresiones regulares a las transcripciones en orden. Sintaxis regex de Rust; usa $1 para los grupos capturados.",
+        "pattern": "Expresión regular",
+        "replacement": "Reemplazar por",
+        "add": "Añadir regla",
+        "remove": "Eliminar la regla {{pattern}}"
+      },
       "fillerWordRemoval": {
         "title": "Eliminar muletillas",
         "description": "Elimina las muletillas más comunes de las transcripciones. Desactívalo para conservarlas."

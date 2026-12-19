@@ -304,10 +304,7 @@ fn sync_tray_with(app: &AppHandle, update: impl FnOnce(&mut TrayInner)) {
     // Decode the icon off the main thread, once per path, outside the lock.
     let needs_icon = !state.lock().icons.contains_key(desired.icon_path);
     let loaded_icon = if needs_icon {
-        match load_tray_icon(
-            app.path()
-                .resolve(desired.icon_path, tauri::path::BaseDirectory::Resource),
-        ) {
+        match load_tray_icon_for_app(app, desired.icon_path) {
             Ok(image) => Some(image),
             Err(err) => {
                 error!("Failed to load tray icon '{}': {err}", desired.icon_path);
@@ -608,6 +605,31 @@ fn apply_on_main(app: &AppHandle) {
 fn load_tray_icon(resolved_icon_path: tauri::Result<PathBuf>) -> tauri::Result<Image<'static>> {
     let resolved_icon_path = resolved_icon_path?;
     Image::from_path(&resolved_icon_path).map(Image::to_owned)
+}
+
+fn development_resource_path(icon_path: &'static str) -> Option<PathBuf> {
+    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(icon_path);
+    path.is_file().then_some(path)
+}
+
+pub fn load_tray_icon_for_app(
+    app: &AppHandle,
+    icon_path: &'static str,
+) -> tauri::Result<Image<'static>> {
+    let resolved_path = if cfg!(debug_assertions) {
+        development_resource_path(icon_path).map_or_else(
+            || {
+                app.path()
+                    .resolve(icon_path, tauri::path::BaseDirectory::Resource)
+            },
+            Ok,
+        )
+    } else {
+        app.path()
+            .resolve(icon_path, tauri::path::BaseDirectory::Resource)
+    };
+
+    load_tray_icon(resolved_path)
 }
 
 pub fn tray_tooltip() -> String {
@@ -1084,6 +1106,14 @@ mod tests {
         let dir = tempfile::tempdir().expect("failed to create tempdir");
         let missing = dir.path().join("does_not_exist.png");
         assert!(load_tray_icon(Ok(missing)).is_err());
+    }
+
+    #[test]
+    fn development_tray_icon_loads_from_source_resources() {
+        let path = super::development_resource_path("resources/tray_idle.png")
+            .expect("development tray icon should exist in the source tree");
+
+        assert!(load_tray_icon(Ok(path)).is_ok());
     }
 
     #[test]

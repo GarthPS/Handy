@@ -614,6 +614,14 @@
           "earshot": "Earshot"
         }
       },
+      "textReplacementRules": {
+        "title": "Regler for teksterstatning",
+        "description": "Anvend erstatninger med regulære udtryk på transskriptioner i rækkefølge. Bruger Rust-regexsyntaks; brug $1 til fangstgrupper.",
+        "pattern": "Regulært udtryk",
+        "replacement": "Erstat med",
+        "add": "Tilføj regel",
+        "remove": "Fjern reglen {{pattern}}"
+      },
       "fillerWordRemoval": {
         "title": "Fjern fyldord",
         "description": "Fjerner almindelige tøveord fra transskriptioner. Slå fra for at beholde dem."

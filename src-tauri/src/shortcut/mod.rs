@@ -14,6 +14,7 @@ pub mod handy_keys;
 pub mod tauri_impl;
 
 use log::{debug, error, info, warn};
+use regex::Regex;
 use serde::Serialize;
 use specta::Type;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -24,8 +25,8 @@ use crate::settings::APPLE_INTELLIGENCE_DEFAULT_MODEL_ID;
 use crate::settings::{
     self, get_settings, AutoSubmitKey, ChineseScript, ClipboardHandling, KeyboardImplementation,
     LLMPrompt, LanguageDetectionMode, OverlayPosition, OverlayStyle, PasteMethod,
-    ShortcutActivation, ShortcutBinding, SoundTheme, Theme, TypingTool, VadBackend,
-    APPLE_INTELLIGENCE_PROVIDER_ID,
+    ShortcutActivation, ShortcutBinding, SoundTheme, TextReplacementRule, Theme, TypingTool,
+    VadBackend, APPLE_INTELLIGENCE_PROVIDER_ID,
 };
 use crate::tray;
 
@@ -916,6 +917,30 @@ pub fn change_whats_new_last_seen_version_setting(
 pub fn update_custom_words(app: AppHandle, words: Vec<String>) -> Result<(), String> {
     let mut settings = settings::get_settings(&app);
     settings.custom_words = words;
+    settings::write_settings(&app, settings);
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn update_text_replacement_rules(
+    app: AppHandle,
+    rules: Vec<TextReplacementRule>,
+) -> Result<(), String> {
+    for (index, rule) in rules.iter().enumerate() {
+        if rule.pattern.is_empty() {
+            return Err(format!(
+                "Regular expression in rule {} cannot be empty",
+                index + 1
+            ));
+        }
+        Regex::new(&rule.pattern).map_err(|error| {
+            format!("Invalid regular expression in rule {}: {error}", index + 1)
+        })?;
+    }
+
+    let mut settings = settings::get_settings(&app);
+    settings.text_replacement_rules = rules;
     settings::write_settings(&app, settings);
     Ok(())
 }
